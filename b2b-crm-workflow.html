@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B2B Outbound and CRM Lead Enrichment Workflow | SEC Form D Guide</title>
+  <style>
+:root { --ink: #112220; --muted: #4b5d5a; --teal: #0f5c52; --bg: #fafcfb; --card: #ffffff; --border: #dce5e3; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.7; }
+nav { background: #ffffff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.nav-inner { max-width: 880px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.brand { font-weight: 700; color: var(--teal); text-decoration: none; font-size: 15px; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; }
+.nav-links a { color: var(--muted); text-decoration: none; }
+.nav-links a:hover, .nav-links a.active { color: var(--teal); font-weight: 600; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 72px; }
+header { border-bottom: 1px solid var(--border); padding-bottom: 22px; margin-bottom: 28px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal); margin-bottom: 8px; }
+h1 { font-size: 32px; line-height: 1.25; margin: 0 0 12px; }
+.lead { font-size: 17px; color: var(--muted); margin: 0; }
+h2 { font-size: 21px; margin: 34px 0 12px; color: var(--ink); }
+h3 { font-size: 17px; margin: 22px 0 8px; color: var(--ink); }
+p, li { color: #243734; }
+a { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+.diagram { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); margin: 20px 0 26px; display: block; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+.card h3 { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; margin: 16px 0; background: var(--card); border: 1px solid var(--border); font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: #f1f6f5; font-weight: 600; }
+pre { background: #112220; color: #e8f3f1; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+code { background: #eef4f3; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+pre code { background: transparent; padding: 0; color: inherit; }
+footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="index.html">SEC Form D Guide</a>
+      <div class="nav-links"><a href="index.html" class="">Overview</a><a href="b2b-crm-workflow.html" class="active">B2B & CRM Workflow</a><a href="vc-deal-sourcing.html" class="">VC Deal Sourcing</a><a href="ai-mcp-workflow.html" class="">AI & MCP Workflow</a><a href="form-d-field-reference.html" class="">Field Reference</a></div>
+    </div>
+  </nav>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Workflow Playbook 01</div>
+      <h1>B2B Outbound and CRM Lead Enrichment Workflow</h1>
+      <p class="lead">How revenue operations teams, SDRs, and B2B agencies use daily SEC Form D filings to identify newly capitalized US accounts before press coverage peaks.</p>
+    </header>
+    
+    <img class="diagram" src="images/b2b-crm.jpg" alt="B2B Outbound and CRM Lead Enrichment Workflow diagram" />
+
+    <h2>Why Timing Matters in B2B Outbound</h2>
+    <p>When a startup closes a seed or Series A round, leadership typically evaluates new software, cloud infrastructure, recruiting partners, and specialized agencies within the first 30 to 90 days. Teams that wait for press announcements often arrive after inboxes are already crowded. Reviewing daily SEC Form D filings gives outbound teams a consistent, repeatable signal every business day.</p>
+
+    <h2>Step-by-Step CRM Enrichment Pipeline</h2>
+    <ol>
+      <li><strong>Start from daily operating-company filings:</strong> Open <a href="https://startupfundingtracker.com/filings">StartupFundingTracker Daily Filings</a> each business morning to review newly reported US operating startups without manually filtering out hundreds of pooled investment funds.</li>
+      <li><strong>Segment by ICP fit:</strong> Filter target accounts by state, industry group, sub-industry, and reported offering amount. For example, a B2B SaaS vendor selling into mid-market security teams might focus on software and fintech companies reporting offerings above $3M.</li>
+      <li><strong>Separate new rounds from Form D/A amendments:</strong> Check whether a filing is an initial Form D notice or a Form D/A amendment. Amendments update cumulative offering totals on an existing round; flagging them prevents your team from congratulating a founder twice for the same raise.</li>
+      <li><strong>Export CSV or call the API:</strong> Export filtered batches to CSV for immediate import into CRM or spreadsheets, or pull records programmatically using the <a href="https://startupfundingtracker.com/docs/api">StartupFundingTracker API</a> to feed enrichment tools like Clay, HubSpot, or Salesforce.</li>
+      <li><strong>Verify decision makers from Item 3:</strong> Use the listed executive officers, directors, and promoters along with company websites and LinkedIn pages to route each account to the right account executive.</li>
+    </ol>
+
+    <h2>Common Outbound Mistakes to Avoid</h2>
+    <ul>
+      <li><strong>Treating total offering amount as cash already in the bank:</strong> Always check both total offering amount and total amount sold in Item 13. A company may file a $10M authorization while having sold $2M so far.</li>
+      <li><strong>Pitching investment vehicles by mistake:</strong> Raw EDGAR feeds include real estate LLCs and VC funds. Always verify that the issuer is an operating business before adding it to a sales sequence.</li>
+      <li><strong>Generic outreach copy:</strong> Reference the startup's product category and stage naturally rather than sending a robotic template about SEC paperwork.</li>
+    </ul>
+
+    <p>Next playbook: <a href="vc-deal-sourcing.html">VC and Angel Deal Sourcing Workflow</a> or <a href="ai-mcp-workflow.html">AI Assistant and MCP Workflow</a>.</p>
+    
+    <footer>
+      Open SEC Form D workflow reference maintained by Star Hans. Primary data platform: <a href="https://startupfundingtracker.com/">StartupFundingTracker</a> (<a href="https://startupfundingtracker.com/filings">Daily Filings</a>, <a href="https://startupfundingtracker.com/docs/api">API</a>, <a href="https://startupfundingtracker.com/mcp">MCP Server</a>).
+    </footer>
+  </div>
+</body>
+</html>
